@@ -8,16 +8,22 @@ Supported products:
     * https://www.adafruit.com/product/4777
 """
 
+import sys
 import time
 
 import board
 import busio
 import displayio
 import fourwire
+import supervisor
 
 import adafruit_il0373
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 # This pinout works on a Feather M4 and may need to be altered for other boards.
 spi = busio.SPI(board.SCK, board.MOSI)  # Uses SCK and MOSI
